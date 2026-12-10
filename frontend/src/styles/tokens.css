@@ -1,0 +1,95 @@
+:root {
+  /* Typographie */
+  --font-sans-system:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --text-base: 1rem; /* 16 px */
+  --leading-base: 1.5;
+
+  /* Espacements (base 4 px) */
+  --space-1: 0.25rem; /* 4 px */
+  --space-2: 0.5rem; /* 8 px */
+  --space-3: 0.75rem; /* 12 px */
+  --space-4: 1rem; /* 16 px */
+  --space-6: 1.5rem; /* 24 px */
+  --space-8: 2rem; /* 32 px */
+  --space-12: 3rem; /* 48 px */
+  --space-16: 4rem; /* 64 px */
+
+  /* Rayons */
+  --radius: 0.5rem; /* 8 px */
+
+  /* Ombres */
+  --shadow-sm: 0 1px 2px 0 rgb(11 19 20 / 0.06);
+  --shadow-md: 0 4px 10px -2px rgb(11 19 20 / 0.1);
+
+  /* Palette Thème Clair (contrastes vérifiés WCAG 2.2 AA) */
+  --background: #f8fbfc;
+  --foreground: #0b1314; /* 18.07:1 sur fond */
+
+  --card: #ffffff;
+  --card-foreground: #0b1314;
+
+  --popover: #ffffff;
+  --popover-foreground: #0b1314;
+
+  /* Boutons primaires : fond #47a3bd + texte foncé #0b1314 (6.48:1) */
+  --primary: #47a3bd;
+  --primary-foreground: #0b1314;
+
+  /* Liens, texte coloré, focus et bordures actives (6.50:1 sur #f8fbfc) */
+  --primary-strong: #1b6379;
+
+  /* Décoratif uniquement (1.71:1 et 1.96:1 sur fond) */
+  --secondary: #8cccde;
+  --secondary-foreground: #0b1314;
+  --accent: #65c2dc;
+  --accent-foreground: #0b1314;
+
+  --muted: #e6eff2;
+  --muted-foreground: #4a5d61; /* 6.67:1 sur #f8fbfc */
+
+  --destructive: #b91c1c; /* 6.23:1 sur #f8fbfc */
+  --destructive-foreground: #ffffff; /* 6.47:1 sur #b91c1c */
+
+  --border: #cbdbe0;
+  --input: #788e94; /* 3.31:1 sur #f8fbfc (WCAG 1.4.11 >= 3:1) */
+  --ring: #1b6379;
+}
+
+.dark {
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.55);
+
+  /* Palette Thème Sombre (contrastes vérifiés WCAG 2.2 AA) */
+  --background: #030607;
+  --foreground: #ebf3f4; /* 18.06:1 sur fond */
+
+  --card: #0b1417;
+  --card-foreground: #ebf3f4;
+
+  --popover: #0b1417;
+  --popover-foreground: #ebf3f4;
+
+  /* Boutons primaires : fond #429eb8 + texte #030607 (6.60:1) */
+  --primary: #429eb8;
+  --primary-foreground: #030607;
+
+  /* Liens, focus et texte coloré en sombre (6.60:1 sur #030607) */
+  --primary-strong: #429eb8;
+
+  --secondary: #216173;
+  --secondary-foreground: #ebf3f4;
+  --accent: #23809a;
+  --accent-foreground: #ebf3f4;
+
+  --muted: #122126;
+  --muted-foreground: #9eb6bc; /* 9.53:1 sur #030607 */
+
+  --destructive: #f87171;
+  --destructive-foreground: #030607;
+
+  --border: #1e353d;
+  --input: #6b848b; /* > 4:1 sur #0b1417 */
+  --ring: #429eb8;
+}

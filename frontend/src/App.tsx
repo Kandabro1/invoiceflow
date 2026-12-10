@@ -1,122 +1,169 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { lazy, Suspense, type ReactNode } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { Skeleton } from "@/components/Skeleton";
+import { AuthProvider } from "@/features/auth/AuthProvider";
+import { useAuth } from "@/features/auth/auth-context";
+import { AppLayout } from "@/layouts/AppLayout";
+import { ThemeProvider } from "@/lib/theme";
+import { NotFoundPage } from "@/routes/NotFoundPage";
+import { ProtectedRoute } from "@/routes/ProtectedRoute";
 
-function App() {
-  const [count, setCount] = useState(0)
+const LoginPage = lazy(() =>
+  import("@/features/auth/LoginPage").then((m) => ({ default: m.LoginPage })),
+);
+const RegisterPage = lazy(() =>
+  import("@/features/auth/RegisterPage").then((m) => ({
+    default: m.RegisterPage,
+  })),
+);
+const ProfilePage = lazy(() =>
+  import("@/features/auth/ProfilePage").then((m) => ({
+    default: m.ProfilePage,
+  })),
+);
 
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+      staleTime: 30_000,
+    },
+  },
+});
+
+function PageFallback() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <div role="status" aria-live="polite" className="space-y-4 py-6">
+      <span className="sr-only">Chargement de la page…</span>
+      <Skeleton className="h-8 w-48" />
+      <Skeleton className="h-40 w-full" />
+    </div>
+  );
 }
 
-export default App
+function PlaceholderPage({ title }: { title: string }) {
+  return (
+    <section className="space-y-2">
+      <h1 className="text-2xl font-bold text-foreground">{title}</h1>
+      <p className="text-sm text-muted-foreground">
+        Module en cours de construction (prochaines étapes G2 / G3).
+      </p>
+    </section>
+  );
+}
+
+function PublicLayout({ children }: { children: ReactNode }) {
+  return <AppLayout isAuthenticated={false}>{children}</AppLayout>;
+}
+
+function AuthenticatedLayout({ children }: { children: ReactNode }) {
+  const { user, logout } = useAuth();
+  return (
+    <AppLayout
+      isAuthenticated
+      userName={user?.companyName}
+      onLogout={() => void logout()}
+    >
+      {children}
+    </AppLayout>
+  );
+}
+
+export function App() {
+  return (
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider>
+          <AuthProvider>
+            <BrowserRouter>
+              <Suspense fallback={<PageFallback />}>
+                <Routes>
+                  <Route
+                    path="/login"
+                    element={
+                      <PublicLayout>
+                        <LoginPage />
+                      </PublicLayout>
+                    }
+                  />
+                  <Route
+                    path="/register"
+                    element={
+                      <PublicLayout>
+                        <RegisterPage />
+                      </PublicLayout>
+                    }
+                  />
+
+                  <Route element={<ProtectedRoute />}>
+                    <Route
+                      path="/"
+                      element={
+                        <AuthenticatedLayout>
+                          <PlaceholderPage title="Tableau de bord" />
+                        </AuthenticatedLayout>
+                      }
+                    />
+                    <Route
+                      path="/invoices"
+                      element={
+                        <AuthenticatedLayout>
+                          <PlaceholderPage title="Factures" />
+                        </AuthenticatedLayout>
+                      }
+                    />
+                    <Route
+                      path="/proformas"
+                      element={
+                        <AuthenticatedLayout>
+                          <PlaceholderPage title="Proformas" />
+                        </AuthenticatedLayout>
+                      }
+                    />
+                    <Route
+                      path="/clients"
+                      element={
+                        <AuthenticatedLayout>
+                          <PlaceholderPage title="Clients" />
+                        </AuthenticatedLayout>
+                      }
+                    />
+                    <Route
+                      path="/payments"
+                      element={
+                        <AuthenticatedLayout>
+                          <PlaceholderPage title="Paiements" />
+                        </AuthenticatedLayout>
+                      }
+                    />
+                    <Route
+                      path="/profile"
+                      element={
+                        <AuthenticatedLayout>
+                          <ProfilePage />
+                        </AuthenticatedLayout>
+                      }
+                    />
+                  </Route>
+
+                  <Route
+                    path="*"
+                    element={
+                      <PublicLayout>
+                        <NotFoundPage />
+                      </PublicLayout>
+                    }
+                  />
+                </Routes>
+              </Suspense>
+            </BrowserRouter>
+          </AuthProvider>
+        </ThemeProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
+  );
+}
+
+export default App;
