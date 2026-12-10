@@ -1,21 +1,22 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './common/filters/http-exception.filter';
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  // 1. Préfixe global : toutes les routes commencent par /api
   app.setGlobalPrefix('api');
 
-  // 2. Sécurité HTTP
+  const trustProxy = Number(process.env.TRUST_PROXY ?? 0);
+  app.set('trust proxy', trustProxy);
+
   app.use(helmet());
   app.use(cookieParser());
 
-  // 3. Validation globale
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -24,10 +25,8 @@ async function bootstrap(): Promise<void> {
     }),
   );
 
-  // 4. Filtre global d'erreurs
   app.useGlobalFilters(new AllExceptionsFilter());
 
-  // 5. CORS
   app.enableCors({
     origin: process.env.FRONTEND_URL ?? 'http://localhost:5173',
     credentials: true,
