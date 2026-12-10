@@ -331,3 +331,5 @@ Critères d'acceptation : lint, test, test:int et build passent ; tableau de
 revue livré ; aucun point « À CORRIGER » de priorité haute restant.
 À NE PAS FAIRE : pas de crédit non alloué (en V1 la somme des allocations égale
 le paiement) ; pas de changement du contrat sans accord de l'utilisateur.
+
+À traiter par C3 (revue de sécurité) : ajouter un test PATCH /users/me avec defaultCurrency "EUR" (attendu : 400), et un test vérifiant que PATCH /users/me ignore tout id ou champ non autorisé dans le corps.
