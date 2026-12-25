@@ -1,0 +1,15 @@
+RAPPORT DE FIN DE TÂCHE G1 (FRONTEND - INVOICEFLOW)
+1. Livrables faits :
+   - Design system 3 surfaces clair/sombre (tokens.css, index.css, ThemeProvider), restes Vite supprimés.
+   - Coquille & layouts (AppLayout public sticky avec logo alt="", AppShell sidebar/drawer, Breadcrumb, UserMenu, Footer public/app, NotFoundPage, ErrorBoundary).
+   - Composants partagés (Button, Card, FormField, FormErrorSummary, StatusBadge, MoneyText, Skeleton, EmptyState, ErrorState, ConfirmDialog, LiveNotification, DataTable, Pagination).
+   - Couche API typée (types.ts, client.ts avec refresh unique en mémoire, ApiError, auth.ts) et auth (AuthProvider avec indicateur invoiceflow.session évitant un /auth/refresh inutile, ProtectedRoute, LoginPage/RegisterPage 2 colonnes, ProfilePage sans choix de devise).
+   - Pages & Lighthouse (HomePage, DashboardPage 4 cartes + liste vide sans donnée inventée, App.tsx React.lazy, useDocumentTitle par route, index.html fr + meta description <= 150 car., public/robots.txt, netlify.toml, logo.webp 96x96).
+   - Tests Vitest : 7 fichiers passés (HomePage + axe, LoginPage + axe, Footer + axe, AuthProvider + invoiceflow.session, ConfirmDialog, StatusBadge, client API).
+   Non fait : rien (G1 complet).
+2. Contrastes WCAG 2.2 AA vérifiés :
+   - Clair : #0b1314 sur #f8fbfc (18,07:1), sur #eef6f8 (17,16:1), sur #47a3bd (6,48:1) ; #1b6379 sur #f8fbfc (6,50:1), sur #eef6f8 (6,17:1) ; #4a5d61 sur #ffffff (6,77:1).
+   - Sombre : #ebf3f4 sur #030607 (18,06:1), sur #0c171b (16,33:1), sur #132329 (14,49:1) ; #030607 sur #429eb8 (6,60:1) ; #429eb8 sur #0c171b (6,07:1), sur #132329 (5,38:1).
+3. Écarts au contrat : aucun.
+4. Vérifications (frontend/, exécutées par l'utilisateur après la 2e passe) : npm run format, npm run test, npm run lint, npm run build, npx prettier --check . : toutes passées (npm audit --omit=dev hors ligne lors du dernier essai, 0 vulnérabilité lors de l'audit précédent sans ajout de dépendance depuis).
+5. Hypothèses & pour G2 : proxy Netlify /api/* vers Render à configurer au déploiement ; en G2, réutiliser apiFetch, types.ts et src/components/, et remplacer les PlaceholderPage (Clients, Invoices, Proformas) dans src/App.tsx en React.lazy.
