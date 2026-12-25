@@ -1,0 +1,28 @@
+INVOICEFLOW - RAPPORT FINAL - TÂCHE D2 (COMPTE DEEPSEEK-2)
+Branche : feat/backend-auth-clients
+Date : 10 décembre 2026
+
+1. STATUT ET LIVRABLES
+Tâche terminée. Lint, Build OK. 7 suites de tests d'intégration (24 tests) passent à 100%.
+Modules livrés : Auth, Users, TaxRates, Clients. 
+
+2. SÉCURITÉ ET ARCHITECTURE
+- Sécurité BDD : Garde stricte avant TRUNCATE (exige un nom de base finissant par `_test`). Testé et validé.
+- Auth : Rotation atomique du refresh token, détection de rejeu, cookie HttpOnly/Secure/SameSite=Strict/Path=/api/auth.
+- Isolation RG1 stricte sur les clients (404 inter-utilisateurs).
+- La base de test est nettoyée et re-seedée (NORMAL, EXONERE) avant chaque suite.
+
+3. ÉCARTS ET DÉCISIONS
+- `defaultCurrency` restreint à "XAF" (sécurise les calculs de C1).
+- Mapper PublicUser déplacé dans `common/mappers/user.mapper.ts`.
+- Échappement des wildcards (`%`, `_`) dans la recherche clients.
+- Hypothèse validée : utf8mb4_unicode_ci rend la recherche insensible à la casse.
+
+4. FICHIERS D1 MODIFIÉS
+- `env.validation.ts` et `.env.example` (ajouts D2).
+- `main.ts` (ajout `trust proxy`).
+- `app.module.ts` (branchement `JwtAuthGuard` global).
+
+5. NOTES POUR LA SUITE
+- FRONT (G1/G2) : Verrouiller les appels `/auth/refresh`. Premier taux (`NORMAL`) = défaut formulaire. Devise bloquée sur XAF.
+- La branche `feat/backend-auth-clients` est prête pour la fusion dans main.
