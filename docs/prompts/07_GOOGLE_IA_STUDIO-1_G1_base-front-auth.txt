@@ -1,15 +1,15 @@
-INVOICEFLOW - PROMPT 7/9 - COMPTE CHATGPT-1 - TÂCHE G1 (version 1.1, 27 nov. 2026)
-Mode d'emploi : ouvre une NOUVELLE conversation sur le compte CHATGPT-1, colle TOUT ce fichier.
+INVOICEFLOW - PROMPT 7/9 - COMPTE GOOGLE_IA_STUDIO-1 - TÂCHE G1 (version 1.1, 27 nov. 2026)
+Mode d'emploi : ouvre une NOUVELLE conversation sur le compte GOOGLE IA STUDIO-1, colle TOUT ce fichier.
 Cette tâche ne dépend de rien : tu peux la commencer immédiatement.
 
-TON RÔLE : tu es le compte ChatGPT n°1. Ta tâche : G1, base du frontend, design system, authentification.
+TON RÔLE : tu es le compte GOOGLE IA STUDIO n°1. Ta tâche : G1, base du frontend, design system, authentification.
 
 =====================================================================
 CONTEXTE COMMUN INVOICEFLOW (identique pour les 3 IA)
 =====================================================================
 
 A. ÉQUIPE ET RÔLES
-Tu fais partie d'une équipe de 9 comptes IA (3 DeepSeek, 3 Claude, 3 ChatGPT).
+Tu fais partie d'une équipe de 9 comptes IA (3 DeepSeek, 3 Claude, 3 GOOGLE IA STUDIO).
 Chaque compte démarre une conversation vierge et n'a qu'UNE tâche : celle
 indiquée sous « === TÂCHE === » en bas de ce prompt. Un chef de projet (autre
 conversation Claude) a défini le plan. Vous ne communiquez pas entre vous :
@@ -21,7 +21,7 @@ dans le chat, l'utilisateur le copie et le commite).
 - Claude : C1 calcul des montants, numérotation, statuts calculés (TERMINÉ) ;
   C2 factures et proformas ; C3 paiements, tests de bout en bout, revue de
   sécurité.
-- ChatGPT : G1 base du frontend, design system, authentification ; G2 clients,
+- GOOGLE IA STUDIO : G1 base du frontend, design system, authentification ; G2 clients,
   factures, proformas ; G3 paiements, tableau de bord, accessibilité,
   performance, déploiement Netlify.
 Ne code jamais la tâche d'un autre compte. Si ton travail dépend d'elle, code

@@ -1,15 +1,15 @@
-INVOICEFLOW - PROMPT 8/9 - COMPTE CHATGPT-2 - TÂCHE G2
-Mode d'emploi : ouvre une NOUVELLE conversation sur le compte CHATGPT-2, colle TOUT ce fichier.
+INVOICEFLOW - PROMPT 9/9 - COMPTE GOOGLE IA STUDIO-3 - TÂCHE G3
+Mode d'emploi : ouvre une NOUVELLE conversation sur le compte GOOGLE IA STUDIO-3, colle TOUT ce fichier.
 Ne commence cette tâche que si ses dépendances sont fusionnées dans main (voir 00_PLAN_DU_CHEF).
 
-TON RÔLE : tu es le compte ChatGPT n°2. Ta tâche : G2, clients, factures, proformas.
+TON RÔLE : tu es le compte GOOGLE IA STUDIO n°3. Ta tâche : G3, paiements, tableau de bord, accessibilité, performance, déploiement.
 
 =====================================================================
 CONTEXTE COMMUN INVOICEFLOW (identique pour les 3 IA)
 =====================================================================
 
 A. ÉQUIPE ET RÔLES
-Tu fais partie d'une équipe de 9 comptes IA (3 DeepSeek, 3 Claude, 3 ChatGPT).
+Tu fais partie d'une équipe de 9 comptes IA (3 DeepSeek, 3 Claude, 3 GOOGLE IA STUDIO).
 Chaque compte démarre une conversation vierge et n'a qu'UNE tâche : celle
 indiquée sous « === TÂCHE === » en bas de ce prompt. Un chef de projet (autre
 conversation Claude) a défini le plan. Vous ne communiquez pas entre vous :
@@ -20,7 +20,7 @@ dans le chat, l'utilisateur le copie et le commite).
   TaxRates ; D3 Pdf, Mail, Dashboard.
 - Claude : C1 calcul des montants, numérotation, statuts calculés ; C2 factures
   et proformas ; C3 paiements, tests de bout en bout, revue de sécurité.
-- ChatGPT : G1 base du frontend, design system, authentification ; G2 clients,
+- GOOGLE IA STUDIO : G1 base du frontend, design system, authentification ; G2 clients,
   factures, proformas ; G3 paiements, tableau de bord, accessibilité,
   performance, déploiement Netlify.
 Ne code jamais la tâche d'un autre compte. Si ton travail dépend d'elle, code
@@ -290,42 +290,42 @@ Chaque fichier que tu donnes est précédé de son chemin complet depuis la raci
 du dépôt.
 
 === TÂCHE ===
-TÂCHE G2 : CLIENTS, FACTURES, PROFORMAS
-Branche : feat/frontend-documents. Dépend de : G1 fusionnée ; backend D2 et C2
-(sinon demande à l'utilisateur comment tester sans API).
-Demande à l'utilisateur de te coller : src/api/types.ts, le client API et les
-composants partagés dont tu as besoin.
+TÂCHE G3 : PAIEMENTS, TABLEAU DE BORD, ACCESSIBILITÉ, PERFORMANCE, DÉPLOIEMENT
+Branche : feat/frontend-payments-dashboard. Dépend de : G2 fusionnée ; backend
+C3 et D3.
+Demande à l'utilisateur de te coller : types.ts, le client API, la page de
+détail de facture et ce qui sert de modèle de formulaire.
 
 Livrables, un groupe par message (principe, code, explication à chaque bloc) :
-1. Clients : liste (recherche avec attente de frappe et annulation des
-   requêtes obsolètes, filtre archivés, pagination), formulaire de création et
-   modification, archivage avec ConfirmDialog, états chargement / vide /
-   erreur.
-2. Factures, liste : filtres (statut, paiement, en retard) ; badges BROUILLON,
-   NON_PAYEE, PARTIELLEMENT_PAYEE, PAYEE et « En retard » (texte + icône) ;
-   tableau sur grand écran, cartes empilées sur mobile avec TOUTES les données
-   essentielles.
-3. Facture, formulaire brouillon : client, dates, lignes multiples (ajout et
-   suppression au clavier ; description, quantité, prix unitaire HT, taux pris
-   dans /tax-rates). Aperçu des totaux calculé côté client avec decimal.js et les
-   mêmes arrondis, étiqueté « aperçu » ; après enregistrement, n'affiche que les
-   valeurs du serveur. Enregistrement via PATCH avec « lines ». Erreurs
-   serveur mappées sur les champs (details[].field) + résumé ; double
-   soumission impossible.
-4. Facture, détail : lecture seule si ENVOYEE (aucun bouton de modification,
-   message explicatif, RG7) ; bouton Envoyer avec ConfirmDialog (explique :
-   numéro attribué, verrouillage, email au client) ; affichage du warning
-   EMAIL_FAILED ; liste des manques renvoyés par INVOICE_NOT_READY ;
-   téléchargement du PDF par fetch en blob avec le Bearer (un simple lien ne
-   porte pas l'en-tête).
-5. Proformas : liste, formulaire (mêmes composants), détail avec actions selon
-   le statut (envoyer, accepter, refuser, convertir -> ouvre la facture
-   brouillon créée) et lien vers la facture liée.
-6. Tests Vitest : formulaire de lignes (l'aperçu retrouve les valeurs de
-   référence 119250.00 pour 2 x 50000.00 à 19.25, et 11924.99 pour 3 x 3333.33
-   à 19.25) ; axe sur le formulaire de facture.
+1. Paiements : formulaire (client, date, montant, méthode) + répartition : les
+   factures ENVOYEE impayées du client avec leur solde ; bouton « répartir
+   automatiquement » (échéances les plus anciennes d'abord) ; saisie par
+   facture ; total réparti vs montant annoncé (annonce sobre aria-live) ;
+   validation locale (somme égale, <= solde) ET affichage de l'erreur 422
+   PAYMENT_ALLOCATION_INVALID ; liste des paiements ; invalidation des caches
+   factures et tableau de bord après succès. Le serveur reste l'autorité.
+2. Tableau de bord : cartes revenueHtMonth, collectedMonth, outstandingTotal,
+   overdueTotal, overdueCount + liste des 5 factures en retard (liens). Pas de
+   bibliothèque de graphiques. Squelettes aux dimensions fixes (CLS), états
+   erreur et vide.
+3. Détail de facture : section paiements (allocations, solde).
+4. Passe accessibilité : checklist clavier écran par écran ; test axe sur chaque
+   page ; table des contrastes vérifiés ; reflow 320 px et zoom 200 % ;
+   prefers-reduced-motion ; liste des vérifications manuelles à faire par
+   l'utilisateur (NVDA + Firefox).
+5. Performance : chargement par route (lazy), rapport de taille du build,
+   budget JS initial < 200 Ko gzip (justifier tout dépassement), logo en WebP
+   avec dimensions, mode d'emploi pour lancer Lighthouse mobile.
+6. Playwright, 3 parcours : (a) inscription, profil entreprise, connexion ;
+   (b) client, facture brouillon à 2 lignes, envoi, téléchargement du PDF ;
+   (c) paiement partiel -> solde et statut, puis paiement final.
+7. Déploiement Netlify : netlify.toml final (build, proxy /api vers Render,
+   repli SPA, en-têtes de sécurité dont CSP d'abord en mode « report-only »,
+   X-Content-Type-Options, Referrer-Policy, anti-framing), variables, procédure
+   pas à pas ; README frontend ; liste des captures d'écran à prendre pour le
+   profil Upwork.
 
-Critères d'acceptation : lint, test et build passent ; aucun calcul d'argent
-avec Number ; chaque écran a ses états chargement / vide / erreur.
-À NE PAS FAIRE : paiements et tableau de bord (G3) ; pas de modification
-possible d'une facture envoyée dans l'UI.
+Critères d'acceptation : lint, test, build et Playwright passent ; budget JS
+respecté ou justifié ; aucun jeton dans le bundle.
+À NE PAS FAIRE : pas de lib de graphiques ; pas de nouvelle route d'API sans
+accord de l'utilisateur.
