@@ -16,6 +16,32 @@ import {
 import type { LoginInput, RegisterInput, User } from "@/api/types";
 import { AuthContext } from "./auth-context";
 
+const SESSION_HINT_KEY = "invoiceflow.session";
+
+function hasSessionHint(): boolean {
+  try {
+    return window.localStorage.getItem(SESSION_HINT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function setSessionHint(): void {
+  try {
+    window.localStorage.setItem(SESSION_HINT_KEY, "1");
+  } catch {
+    // Stockage indisponible
+  }
+}
+
+function clearSessionHint(): void {
+  try {
+    window.localStorage.removeItem(SESSION_HINT_KEY);
+  } catch {
+    // Stockage indisponible
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const [user, setUser] = useState<User | null>(null);
@@ -23,6 +49,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const resetSession = useCallback((): void => {
     clearAccessToken();
+    clearSessionHint();
     setUser(null);
     queryClient.clear();
   }, [queryClient]);
@@ -38,9 +65,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let active = true;
 
     async function bootstrapSession(): Promise<void> {
+      if (!hasSessionHint()) {
+        if (active) {
+          setIsInitializing(false);
+        }
+        return;
+      }
+
       try {
         const token = await refreshAccessToken();
         if (!token || !active) {
+          if (active && !token) {
+            clearSessionHint();
+          }
           return;
         }
         const me = await getMeApi();
@@ -51,6 +88,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } catch {
         if (active) {
           clearAccessToken();
+          clearSessionHint();
           setUser(null);
         }
       } finally {
@@ -71,6 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (input: LoginInput): Promise<User> => {
       const response = await loginApi(input);
       setAccessToken(response.accessToken);
+      setSessionHint();
       setUser(response.user);
       queryClient.setQueryData(AUTH_QUERY_KEYS.me, response.user);
       return response.user;
@@ -82,6 +121,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (input: RegisterInput): Promise<User> => {
       const response = await registerApi(input);
       setAccessToken(response.accessToken);
+      setSessionHint();
       setUser(response.user);
       queryClient.setQueryData(AUTH_QUERY_KEYS.me, response.user);
       return response.user;

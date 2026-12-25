@@ -10,6 +10,14 @@ import { ThemeProvider } from "@/lib/theme";
 import { NotFoundPage } from "@/routes/NotFoundPage";
 import { ProtectedRoute } from "@/routes/ProtectedRoute";
 
+const HomePage = lazy(() =>
+  import("@/features/home/HomePage").then((m) => ({ default: m.HomePage })),
+);
+const DashboardPage = lazy(() =>
+  import("@/features/dashboard/DashboardPage").then((m) => ({
+    default: m.DashboardPage,
+  })),
+);
 const LoginPage = lazy(() =>
   import("@/features/auth/LoginPage").then((m) => ({ default: m.LoginPage })),
 );
@@ -81,6 +89,14 @@ export function App() {
               <Suspense fallback={<PageFallback />}>
                 <Routes>
                   <Route
+                    path="/"
+                    element={
+                      <PublicLayout>
+                        <HomePage />
+                      </PublicLayout>
+                    }
+                  />
+                  <Route
                     path="/login"
                     element={
                       <PublicLayout>
@@ -99,10 +115,10 @@ export function App() {
 
                   <Route element={<ProtectedRoute />}>
                     <Route
-                      path="/"
+                      path="/dashboard"
                       element={
                         <AuthenticatedLayout>
-                          <PlaceholderPage title="Tableau de bord" />
+                          <DashboardPage />
                         </AuthenticatedLayout>
                       }
                     />

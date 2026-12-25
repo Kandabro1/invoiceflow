@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
 
 export function NotFoundPage() {
+  useDocumentTitle("404");
+
   return (
     <section className="mx-auto flex max-w-md flex-col items-center justify-center py-16 text-center">
       <p className="text-sm font-semibold text-primary-strong">Erreur 404</p>

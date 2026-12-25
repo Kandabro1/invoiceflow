@@ -14,8 +14,8 @@ export default defineConfig({
     css: false,
   },
   server: {
-  proxy: {
-    '/api': 'http://localhost:3000',
+    proxy: {
+      "/api": "http://localhost:3000",
+    },
   },
-},
 });

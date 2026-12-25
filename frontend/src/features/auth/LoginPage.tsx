@@ -7,7 +7,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { ApiError } from "@/api/client";
 import { Button } from "@/components/Button";
 import { FormErrorSummary } from "@/components/FormErrorSummary";
-import { FormField } from "@/components/FormField";
+import { AuthSplitShell } from "./AuthSplitShell";
 import { useAuth } from "./auth-context";
 
 const loginSchema = z.object({
@@ -35,6 +35,8 @@ export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const emailId = useId();
+  const emailErrorId = `${emailId}-error`;
   const passwordId = useId();
   const passwordErrorId = `${passwordId}-error`;
 
@@ -42,7 +44,7 @@ export function LoginPage() {
   const [serverError, setServerError] = useState<string | null>(null);
 
   const fromState = location.state as { from?: { pathname?: string } } | null;
-  const redirectTo = fromState?.from?.pathname ?? "/";
+  const redirectTo = fromState?.from?.pathname ?? "/dashboard";
 
   const {
     register,
@@ -64,94 +66,14 @@ export function LoginPage() {
   };
 
   return (
-    <section className="mx-auto max-w-md py-8">
-      <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
-        <h1 className="text-2xl font-bold text-foreground">Connexion</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Accédez à votre espace de facturation InvoiceFlow.
-        </p>
-
-        <form
-          onSubmit={(event) => void handleSubmit(onSubmit)(event)}
-          noValidate
-          className="mt-6 space-y-4"
-        >
-          <FormErrorSummary errors={serverError ? [serverError] : []} />
-
-          <FormField
-            label="Adresse e-mail"
-            type="email"
-            autoComplete="email"
-            required
-            error={errors.email?.message}
-            {...register("email")}
-          />
-
-          <div className="space-y-1.5">
-            <label
-              htmlFor={passwordId}
-              className="block text-sm font-medium text-foreground"
-            >
-              Mot de passe
-              <span className="ml-1 text-destructive" aria-hidden="true">
-                *
-              </span>
-            </label>
-
-            <div className="relative flex items-center">
-              <input
-                id={passwordId}
-                type={showPassword ? "text" : "password"}
-                autoComplete="current-password"
-                required
-                aria-invalid={errors.password ? true : undefined}
-                aria-describedby={errors.password ? passwordErrorId : undefined}
-                className={`block min-h-11 w-full rounded-md border bg-card py-2 pr-12 pl-3 text-base text-foreground ${
-                  errors.password ? "border-destructive" : "border-input"
-                }`}
-                {...register("password")}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-pressed={showPassword}
-                aria-label={
-                  showPassword
-                    ? "Masquer le mot de passe"
-                    : "Afficher le mot de passe"
-                }
-                className="absolute right-1 inline-flex min-h-10 min-w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
-              >
-                {showPassword ? (
-                  <EyeOff className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Eye className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-
-            {errors.password && (
-              <p
-                id={passwordErrorId}
-                role="alert"
-                className="text-xs font-medium text-destructive"
-              >
-                {errors.password.message}
-              </p>
-            )}
-          </div>
-
-          <Button
-            type="submit"
-            isLoading={isSubmitting}
-            loadingText="Connexion en cours…"
-            className="w-full"
-          >
-            Se connecter
-          </Button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-muted-foreground">
+    <AuthSplitShell
+      illustrationPosition="left"
+      title="Connexion"
+      subtitle="Accédez à votre espace de facturation InvoiceFlow."
+      asideTitle="Retrouvez vos factures et règlements"
+      asideDescription="Consultez vos encaissements du mois, vos devis proformas et vos factures en attente depuis un espace unifié."
+      footer={
+        <>
           Pas encore de compte ?{" "}
           <Link
             to="/register"
@@ -159,8 +81,118 @@ export function LoginPage() {
           >
             Créer un compte
           </Link>
-        </p>
-      </div>
-    </section>
+        </>
+      }
+    >
+      <form
+        onSubmit={(event) => void handleSubmit(onSubmit)(event)}
+        noValidate
+        className="space-y-5"
+      >
+        <FormErrorSummary errors={serverError ? [serverError] : []} />
+
+        <div className="space-y-1.5">
+          <label
+            htmlFor={emailId}
+            className="block text-sm font-medium text-foreground"
+          >
+            Adresse e-mail
+            <span className="ml-1 text-destructive" aria-hidden="true">
+              *
+            </span>
+          </label>
+          <div
+            className={`rounded-2xl border bg-elevated/60 transition-colors focus-within:border-primary-strong focus-within:bg-card ${
+              errors.email ? "border-destructive" : "border-input"
+            }`}
+          >
+            <input
+              id={emailId}
+              type="email"
+              autoComplete="email"
+              required
+              aria-invalid={errors.email ? true : undefined}
+              aria-describedby={errors.email ? emailErrorId : undefined}
+              placeholder="contact@exemple.cm"
+              className="block min-h-12 w-full rounded-2xl bg-transparent px-4 py-3 text-base text-foreground placeholder:text-muted-foreground"
+              {...register("email")}
+            />
+          </div>
+          {errors.email && (
+            <p
+              id={emailErrorId}
+              role="alert"
+              className="text-xs font-medium text-destructive"
+            >
+              {errors.email.message}
+            </p>
+          )}
+        </div>
+
+        <div className="space-y-1.5">
+          <label
+            htmlFor={passwordId}
+            className="block text-sm font-medium text-foreground"
+          >
+            Mot de passe
+            <span className="ml-1 text-destructive" aria-hidden="true">
+              *
+            </span>
+          </label>
+          <div
+            className={`relative flex items-center rounded-2xl border bg-elevated/60 transition-colors focus-within:border-primary-strong focus-within:bg-card ${
+              errors.password ? "border-destructive" : "border-input"
+            }`}
+          >
+            <input
+              id={passwordId}
+              type={showPassword ? "text" : "password"}
+              autoComplete="current-password"
+              required
+              aria-invalid={errors.password ? true : undefined}
+              aria-describedby={errors.password ? passwordErrorId : undefined}
+              className="block min-h-12 w-full rounded-2xl bg-transparent py-3 pr-12 pl-4 text-base text-foreground"
+              {...register("password")}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-pressed={showPassword}
+              aria-label={
+                showPassword
+                  ? "Masquer le mot de passe"
+                  : "Afficher le mot de passe"
+              }
+              className="absolute right-1.5 inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground"
+            >
+              {showPassword ? (
+                <EyeOff className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Eye className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+
+          {errors.password && (
+            <p
+              id={passwordErrorId}
+              role="alert"
+              className="text-xs font-medium text-destructive"
+            >
+              {errors.password.message}
+            </p>
+          )}
+        </div>
+
+        <Button
+          type="submit"
+          isLoading={isSubmitting}
+          loadingText="Connexion en cours…"
+          className="min-h-12 w-full rounded-2xl text-base"
+        >
+          Se connecter
+        </Button>
+      </form>
+    </AuthSplitShell>
   );
 }
