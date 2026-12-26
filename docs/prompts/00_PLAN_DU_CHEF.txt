@@ -7,9 +7,9 @@ Version 1.0 - 25 novembre 2026
   01_DEEPSEEK-1_D1 socle + base de données      04_CLAUDE-1_C1 calcul + numérotation + statuts
   02_DEEPSEEK-2_D2 auth + clients               05_CLAUDE-2_C2 factures + proformas
   03_DEEPSEEK-3_D3 PDF + email + tableau de bord 06_CLAUDE-3_C3 paiements + tests + sécurité
-  07_CHATGPT-1_G1 base front + design + auth
-  08_CHATGPT-2_G2 clients + factures + proformas
-  09_CHATGPT-3_G3 paiements + dashboard + a11y + déploiement
+  07_GOOGLE IA STUDIO-1_G1 base front + design + auth
+  08_GOOGLE IA STUDIO-2_G2 clients + factures + proformas
+  09_GOOGLE IA STUDIO-3_G3 paiements + dashboard + a11y + déploiement
 
 2. COMMENT UTILISER
   a. Crée le dépôt GitHub "invoiceflow". Mets-y docs/ avec les 17 .puml et
