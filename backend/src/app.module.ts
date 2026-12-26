@@ -8,6 +8,7 @@ import { ConfigModule } from './config/config.module';
 import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
 import { InvoicesModule } from './invoices/invoices.module';
+import { ProformasModule } from './proformas/proformas.module';
 import { TaxRatesModule } from './tax-rates/tax-rates.module';
 import { UsersModule } from './users/users.module';
 
@@ -21,6 +22,7 @@ import { UsersModule } from './users/users.module';
     TaxRatesModule,
     ClientsModule,
     InvoicesModule,
+    ProformasModule,
     ThrottlerModule.forRoot([
       {
         ttl: 60_000,

@@ -25,7 +25,7 @@ const PRICE = /^\d{1,13}(\.\d{1,2})?$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Valide le champ seulement s'il est envoyé (null reste refusé). */
-const IfSent = (): PropertyDecorator =>
+export const IfSent = (): PropertyDecorator =>
   ValidateIf((_object: unknown, value: unknown) => value !== undefined);
 
 export class LineInputDto {

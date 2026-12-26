@@ -25,6 +25,6 @@ import {
     { provide: InvoicePdfPort, useClass: UnavailablePdf },
     { provide: MailPort, useClass: UnavailableMail },
   ],
-  exports: [InvoicesService, InvoiceCalculatorService],
+  exports: [InvoicesService, InvoiceCalculatorService, MailPort],
 })
 export class InvoicesModule {}
