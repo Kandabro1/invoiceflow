@@ -1,8 +1,10 @@
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
   IsArray,
+  IsBoolean,
   IsEnum,
+  IsIn,
   IsInt,
   IsISO8601,
   IsNotEmpty,
@@ -16,6 +18,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { InvoiceStatus } from '../../database/types/enums';
+import type { PaymentStatus } from '../invoice-status.util';
 
 const QUANTITY = /^\d{1,9}(\.\d{1,3})?$/;
 const PRICE = /^\d{1,13}(\.\d{1,2})?$/;
@@ -123,6 +126,17 @@ export class QueryInvoicesDto {
   @IsOptional()
   @IsEnum(InvoiceStatus)
   status?: InvoiceStatus;
+
+  @IsOptional()
+  @IsIn(['NON_PAYEE', 'PARTIELLEMENT_PAYEE', 'PAYEE'])
+  paymentStatus?: PaymentStatus;
+
+  @IsOptional()
+  @Transform(({ value }: { value: unknown }) =>
+    value === 'true' ? true : value === 'false' ? false : value,
+  )
+  @IsBoolean()
+  overdue?: boolean;
 
   @IsOptional()
   @Type(() => Number)

@@ -28,6 +28,7 @@ import { InvoiceCalculatorService } from './invoice-calculator.service';
 import type { RecalculationResult } from './invoice-calculator.service';
 import { buildInvoiceEmail } from './invoice-email';
 import { InvoiceNumberingService } from './invoice-numbering.service';
+import { filtrerParPaiement, sommesAllouees } from './invoice-payment.query';
 import { toInvoiceResponse } from './invoice.mapper';
 import type { InvoiceResponse } from './invoice.mapper';
 import { toDoualaDate } from './invoice-status.util';
@@ -84,6 +85,8 @@ export class InvoicesService {
       qb.andWhere('i.clientId = :clientId', { clientId: query.clientId });
     }
 
+    filtrerParPaiement(qb, query, toDoualaDate(new Date()));
+
     const [items, total] = await qb
       .orderBy('i.createdAt', 'DESC')
       .addOrderBy('i.id', 'DESC')
@@ -91,8 +94,13 @@ export class InvoicesService {
       .take(limit)
       .getManyAndCount();
 
+    const paid = await sommesAllouees(
+      this.invoices.manager,
+      items.map((i) => i.id),
+    );
+
     return {
-      items: items.map((i) => toInvoiceResponse(i, this.calculator)),
+      items: items.map((i) => this.reponse(i, paid)),
       total,
       page,
       limit,
@@ -105,7 +113,44 @@ export class InvoicesService {
       relations: { client: true, lines: true },
     });
     if (!invoice) throw new NotFoundException('Facture introuvable.');
-    return toInvoiceResponse(invoice, this.calculator);
+    const paid = await sommesAllouees(this.invoices.manager, [invoice.id]);
+    return this.reponse(invoice, paid);
+  }
+
+  /** PDF d'une facture envoyée uniquement. */
+  async genererPdf(
+    userId: number,
+    id: number,
+  ): Promise<{ filename: string; content: Buffer }> {
+    const invoice = await this.invoices.findOne({
+      where: { id, userId },
+      relations: { lines: true },
+    });
+    if (!invoice) throw new NotFoundException('Facture introuvable.');
+    if (invoice.status !== InvoiceStatus.ENVOYEE) {
+      throw new BusinessError(
+        HttpStatus.UNPROCESSABLE_ENTITY,
+        'INVOICE_NOT_READY',
+        "Le PDF n'existe qu'après l'envoi de la facture.",
+      );
+    }
+    invoice.lines.sort((a, b) => a.position - b.position);
+    return {
+      filename: `${invoice.number}.pdf`,
+      content: await this.pdf.genererPdf(invoice),
+    };
+  }
+
+  private reponse(
+    invoice: Invoice,
+    paid: ReadonlyMap<number, string>,
+  ): InvoiceResponse {
+    const total = paid.get(invoice.id);
+    return toInvoiceResponse(
+      invoice,
+      this.calculator,
+      total === undefined ? [] : [total],
+    );
   }
 
   async creer(userId: number, dto: CreateInvoiceDto): Promise<InvoiceResponse> {

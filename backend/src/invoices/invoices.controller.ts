@@ -10,6 +10,7 @@ import {
   Patch,
   Post,
   Query,
+  StreamableFile,
 } from '@nestjs/common';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import type { AuthUser } from '../common/decorators/current-user.decorator';
@@ -50,6 +51,18 @@ export class InvoicesController {
     @Param('id', ParseIntPipe) id: number,
   ): Promise<InvoiceResponse> {
     return this.invoices.detail(user.id, id);
+  }
+
+  @Get(':id/pdf')
+  async pdf(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<StreamableFile> {
+    const file = await this.invoices.genererPdf(user.id, id);
+    return new StreamableFile(file.content, {
+      type: 'application/pdf',
+      disposition: `attachment; filename="${file.filename}"`,
+    });
   }
 
   @Patch(':id')
