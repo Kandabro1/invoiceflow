@@ -1,13 +1,13 @@
-RAPPORT DE FIN DE TACHE - G2 (CLIENTS, FACTURES, PROFORMAS)
-============================================================
+RAPPORT FINAL - G2 + RETOUCHE UI (SIDEBAR & LOGO)
+==================================================
 1. Livrables faits :
    - Clients : src/api/clients.ts, src/lib/useDebouncedValue.ts, src/features/clients/{ClientsPage,ClientFormDialog}.tsx (recherche debounced + AbortSignal, filtre archives, pagination, ConfirmDialog).
-   - Factures : src/api/invoices.ts, src/api/taxRates.ts, src/lib/{date,documentTotals}.ts, src/components/DocumentLinesEditor.tsx, src/features/invoices/{InvoicesListPage,InvoiceFormPage,InvoiceDetailPage}.tsx (filtres, badges, apercu decimal.js, RG7 lecture seule, ConfirmDialog envoi/suppression, EMAIL_FAILED, INVOICE_NOT_READY, PDF Blob avec Bearer).
-   - Proformas : src/api/proformas.ts, src/features/proformas/{ProformasListPage,ProformaFormPage,ProformaDetailPage}.tsx (cycle complet, conversion en facture brouillon +30j, lien facture, suppression brouillon).
-   - Routes & UI : src/App.tsx (lazy routes G2), src/components/Button.tsx (alignement icone+texte).
-   - Tests : src/lib/documentTotals.test.ts (119250.00 et 11924.99), src/features/invoices/InvoiceFormPage.test.tsx (aperçu + axe-core).
+   - Factures : src/api/{invoices,taxRates}.ts, src/lib/{date,documentTotals}.ts, src/components/DocumentLinesEditor.tsx, src/features/invoices/{InvoicesListPage,InvoiceFormPage,InvoiceDetailPage}.tsx (filtres, badges, apercu decimal.js, RG7 lecture seule, ConfirmDialog envoi/suppression, EMAIL_FAILED, INVOICE_NOT_READY, PDF Blob Bearer).
+   - Proformas : src/api/proformas.ts, src/features/proformas/{ProformasListPage,ProformaFormPage,ProformaDetailPage}.tsx (cycle complet, conversion facture +30j, lien facture, suppression brouillon).
+   - Coquille & UI : src/layouts/AppShell.tsx (sidebar repliable avec localStorage, bouton en haut a cote du logo, tooltips hover+focus, indicateur actif non-color, retrait footer connecte, drawer mobile + Echap/focus, prefers-reduced-motion, logo 48x48), src/layouts/AppLayout.tsx (logo 48x48), src/components/Footer.tsx (public uniquement, logo 48x48), src/components/Button.tsx (alignement icone+texte), index.html (favicon type="image/webp"), src/App.tsx (routes lazy G2).
+   - Tests : src/lib/documentTotals.test.ts, src/features/invoices/InvoiceFormPage.test.tsx (119250.00 / 11924.99 + axe), src/layouts/AppShell.test.tsx (sidebar, localStorage, mobile, axe), src/components/Footer.test.tsx (adapte public).
    Non faits : aucun (paiements et dashboard reserves a G3).
-2. Ecarts au contrat ou au modele : aucun (complement integre : DELETE /proformas/:id, { proforma, warning }, champs vides "" masques sur snapshots, echeance +30j).
+2. Ecarts au contrat ou au modele : aucun.
 3. Commandes de verification (frontend/) : npm run lint | npm test | npm run build (toutes validees avec succes).
-4. Hypotheses faites : limit=100 clients actifs dans les selecteurs de formulaires en V1 ; date du jour calculee en Africa/Douala.
-5. Pour l'IA suivante (G3) : src/api/invoices.ts (INVOICES_QUERY_KEYS), src/lib/{date,money,documentTotals}.ts et src/components/DocumentLinesEditor.tsx sont disponibles ; App.tsx garde PlaceholderPage sur /payments.
+4. Hypotheses faites : limit=100 clients actifs en V1 ; date calculee en Africa/Douala ; taille icone onglet controlee par le navigateur (16x16 px).
+5. Pour l'IA suivante (G3) : api/invoices.ts, DocumentLinesEditor.tsx, lib/{date,money,documentTotals}.ts prets ; AppShell n'affiche plus de footer en mode connecte ; App.tsx garde PlaceholderPage sur /payments.
