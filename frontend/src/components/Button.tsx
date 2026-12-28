@@ -45,7 +45,9 @@ export function Button({
           aria-hidden="true"
         />
       )}
-      <span>{isLoading && loadingText ? loadingText : children}</span>
+      <span className="inline-flex items-center justify-center gap-2">
+        {isLoading && loadingText ? loadingText : children}
+      </span>
     </button>
   );
 }

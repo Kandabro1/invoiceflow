@@ -31,6 +31,41 @@ const ProfilePage = lazy(() =>
     default: m.ProfilePage,
   })),
 );
+const ClientsPage = lazy(() =>
+  import("@/features/clients/ClientsPage").then((m) => ({
+    default: m.ClientsPage,
+  })),
+);
+const InvoicesListPage = lazy(() =>
+  import("@/features/invoices/InvoicesListPage").then((m) => ({
+    default: m.InvoicesListPage,
+  })),
+);
+const InvoiceFormPage = lazy(() =>
+  import("@/features/invoices/InvoiceFormPage").then((m) => ({
+    default: m.InvoiceFormPage,
+  })),
+);
+const InvoiceDetailPage = lazy(() =>
+  import("@/features/invoices/InvoiceDetailPage").then((m) => ({
+    default: m.InvoiceDetailPage,
+  })),
+);
+const ProformasListPage = lazy(() =>
+  import("@/features/proformas/ProformasListPage").then((m) => ({
+    default: m.ProformasListPage,
+  })),
+);
+const ProformaFormPage = lazy(() =>
+  import("@/features/proformas/ProformaFormPage").then((m) => ({
+    default: m.ProformaFormPage,
+  })),
+);
+const ProformaDetailPage = lazy(() =>
+  import("@/features/proformas/ProformaDetailPage").then((m) => ({
+    default: m.ProformaDetailPage,
+  })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -56,7 +91,7 @@ function PlaceholderPage({ title }: { title: string }) {
     <section className="space-y-2">
       <h1 className="text-2xl font-bold text-foreground">{title}</h1>
       <p className="text-sm text-muted-foreground">
-        Module en cours de construction (prochaines étapes G2 / G3).
+        Module en cours de construction (prochaine étape G3).
       </p>
     </section>
   );
@@ -126,7 +161,31 @@ export function App() {
                       path="/invoices"
                       element={
                         <AuthenticatedLayout>
-                          <PlaceholderPage title="Factures" />
+                          <InvoicesListPage />
+                        </AuthenticatedLayout>
+                      }
+                    />
+                    <Route
+                      path="/invoices/new"
+                      element={
+                        <AuthenticatedLayout>
+                          <InvoiceFormPage />
+                        </AuthenticatedLayout>
+                      }
+                    />
+                    <Route
+                      path="/invoices/:id"
+                      element={
+                        <AuthenticatedLayout>
+                          <InvoiceDetailPage />
+                        </AuthenticatedLayout>
+                      }
+                    />
+                    <Route
+                      path="/invoices/:id/edit"
+                      element={
+                        <AuthenticatedLayout>
+                          <InvoiceFormPage />
                         </AuthenticatedLayout>
                       }
                     />
@@ -134,7 +193,31 @@ export function App() {
                       path="/proformas"
                       element={
                         <AuthenticatedLayout>
-                          <PlaceholderPage title="Proformas" />
+                          <ProformasListPage />
+                        </AuthenticatedLayout>
+                      }
+                    />
+                    <Route
+                      path="/proformas/new"
+                      element={
+                        <AuthenticatedLayout>
+                          <ProformaFormPage />
+                        </AuthenticatedLayout>
+                      }
+                    />
+                    <Route
+                      path="/proformas/:id"
+                      element={
+                        <AuthenticatedLayout>
+                          <ProformaDetailPage />
+                        </AuthenticatedLayout>
+                      }
+                    />
+                    <Route
+                      path="/proformas/:id/edit"
+                      element={
+                        <AuthenticatedLayout>
+                          <ProformaFormPage />
                         </AuthenticatedLayout>
                       }
                     />
@@ -142,7 +225,7 @@ export function App() {
                       path="/clients"
                       element={
                         <AuthenticatedLayout>
-                          <PlaceholderPage title="Clients" />
+                          <ClientsPage />
                         </AuthenticatedLayout>
                       }
                     />
