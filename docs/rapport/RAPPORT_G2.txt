@@ -1,0 +1,13 @@
+RAPPORT DE FIN DE TACHE - G2 (CLIENTS, FACTURES, PROFORMAS)
+============================================================
+1. Livrables faits :
+   - Clients : src/api/clients.ts, src/lib/useDebouncedValue.ts, src/features/clients/{ClientsPage,ClientFormDialog}.tsx (recherche debounced + AbortSignal, filtre archives, pagination, ConfirmDialog).
+   - Factures : src/api/invoices.ts, src/api/taxRates.ts, src/lib/{date,documentTotals}.ts, src/components/DocumentLinesEditor.tsx, src/features/invoices/{InvoicesListPage,InvoiceFormPage,InvoiceDetailPage}.tsx (filtres, badges, apercu decimal.js, RG7 lecture seule, ConfirmDialog envoi/suppression, EMAIL_FAILED, INVOICE_NOT_READY, PDF Blob avec Bearer).
+   - Proformas : src/api/proformas.ts, src/features/proformas/{ProformasListPage,ProformaFormPage,ProformaDetailPage}.tsx (cycle complet, conversion en facture brouillon +30j, lien facture, suppression brouillon).
+   - Routes & UI : src/App.tsx (lazy routes G2), src/components/Button.tsx (alignement icone+texte).
+   - Tests : src/lib/documentTotals.test.ts (119250.00 et 11924.99), src/features/invoices/InvoiceFormPage.test.tsx (aperçu + axe-core).
+   Non faits : aucun (paiements et dashboard reserves a G3).
+2. Ecarts au contrat ou au modele : aucun (complement integre : DELETE /proformas/:id, { proforma, warning }, champs vides "" masques sur snapshots, echeance +30j).
+3. Commandes de verification (frontend/) : npm run lint | npm test | npm run build (toutes validees avec succes).
+4. Hypotheses faites : limit=100 clients actifs dans les selecteurs de formulaires en V1 ; date du jour calculee en Africa/Douala.
+5. Pour l'IA suivante (G3) : src/api/invoices.ts (INVOICES_QUERY_KEYS), src/lib/{date,money,documentTotals}.ts et src/components/DocumentLinesEditor.tsx sont disponibles ; App.tsx garde PlaceholderPage sur /payments.
