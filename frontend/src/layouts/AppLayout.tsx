@@ -99,14 +99,14 @@ export function AppLayout({
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <Link
             to="/"
-            className="flex min-h-11 items-center gap-2.5 rounded-md px-1 font-semibold text-foreground"
+            className="flex min-h-11 items-center gap-3 rounded-md px-1 font-semibold text-foreground"
           >
             <img
               src="/logo.webp"
               alt=""
-              width={36}
-              height={36}
-              className="h-9 w-9 shrink-0 rounded-md object-contain"
+              width={44}
+              height={44}
+              className="h-11 w-11 shrink-0 rounded-md object-contain"
             />
             <span className="text-lg tracking-tight">InvoiceFlow</span>
           </Link>
@@ -227,7 +227,7 @@ export function AppLayout({
         {children}
       </main>
 
-      <Footer variant="public" />
+      <Footer/>
     </div>
   );
 }
