@@ -1,0 +1,12 @@
+RAPPORT C2 : FACTURES ET PROFORMAS (branche c2-facture)
+1. FAIT : brouillons et lignes, envoi, paiement calculé et filtres, PDF, proformas et conversion, tests.
+   NON FAIT : envoi réel du PDF et de l'email (attend D3). Paiements : tâche C3.
+2. ÉCARTS CONTRAT : DELETE /api/proformas/:id ajoutée (validée) ; « details » ajoutés au filtre d'erreurs (common/).
+   ÉCARTS MODÈLE : aucun. ligne_proforma n'a pas de taux_applique : le taux est lu dans taux_tva.
+3. VÉRIFICATION : npm run lint | npm test (55/55) | npm run test:int (34/34) | npm run build : tout passe.
+   test:int exige DB_NAME=invoiceflow_test. Testé sur la base XAMPP (MariaDB probable), MySQL 8 à vérifier.
+4. HYPOTHÈSES : échéance à 30 jours après conversion ; POST facture exige clientId et dueDate ; client archivé accepté.
+   409 si le statut proforma interdit l'action ; 422 INVOICE_NOT_READY (PDF d'un brouillon, proforma incomplète).
+5. POUR D3 : remplacer UnavailablePdf et UnavailableMail dans invoices.module.ts.
+   POUR G2 : send proforma renvoie { proforma, warning } ; champs vides des copies figées = "".
+   POUR C3 : réutiliser sommesAllouees, verrouiller les factures au paiement, tester les routes HTTP factures/proformas.

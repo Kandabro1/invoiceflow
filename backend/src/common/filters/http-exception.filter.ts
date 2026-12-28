@@ -43,6 +43,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
             : JSON.stringify(obj.message);
 
         if (typeof obj.code === 'string') code = obj.code;
+        // Détails fournis par BusinessError (ex. INVOICE_NOT_READY).
+        if (Array.isArray(obj.details)) {
+          details = obj.details as Array<{ field: string; message: string }>;
+        }
 
         if (Array.isArray(obj.message)) {
           message = 'Erreur de validation.';
