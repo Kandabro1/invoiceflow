@@ -1,9 +1,6 @@
 import { Link } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
 
-interface FooterProps {
-  variant: "public" | "app";
-}
 
 const PUBLIC_LINKS = [
   { to: "/", label: "Accueil" },
@@ -11,57 +8,8 @@ const PUBLIC_LINKS = [
   { to: "/register", label: "Créer un compte" },
 ] as const;
 
-const APP_LINKS = [
-  { to: "/dashboard", label: "Tableau de bord" },
-  { to: "/invoices", label: "Factures" },
-  { to: "/proformas", label: "Proformas" },
-  { to: "/clients", label: "Clients" },
-  { to: "/payments", label: "Paiements" },
-  { to: "/profile", label: "Profil" },
-] as const;
-
-export function Footer({ variant }: FooterProps) {
+export function Footer() {
   const year = new Date().getFullYear();
-
-  if (variant === "app") {
-    return (
-      <footer className="border-t border-border bg-card text-card-foreground">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6">
-          <div className="flex items-center gap-2">
-            <img
-              src="/logo.webp"
-              alt=""
-              width={24}
-              height={24}
-              className="h-6 w-6 shrink-0 object-contain"
-            />
-            <span className="text-sm font-semibold text-foreground">
-              InvoiceFlow
-            </span>
-          </div>
-
-          <nav
-            aria-label="Navigation pied de page"
-            className="flex flex-wrap items-center gap-x-5 gap-y-1"
-          >
-            {APP_LINKS.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className="inline-flex min-h-9 items-center text-xs font-medium text-muted-foreground transition-colors hover:text-primary-strong"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          <p className="text-xs text-muted-foreground">
-            &copy; {year} InvoiceFlow
-          </p>
-        </div>
-      </footer>
-    );
-  }
 
   return (
     <footer className="border-t border-border bg-card text-card-foreground">
@@ -71,14 +19,14 @@ export function Footer({ variant }: FooterProps) {
           <div className="space-y-3 md:col-span-5">
             <Link
               to="/"
-              className="inline-flex min-h-11 items-center gap-2.5 rounded-md font-semibold text-foreground"
+              className="inline-flex min-h-11 items-center gap-3 rounded-md font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-strong"
             >
               <img
                 src="/logo.webp"
                 alt=""
-                width={32}
-                height={32}
-                className="h-8 w-8 shrink-0 object-contain"
+                width={40}
+                height={40}
+                className="h-10 w-10 shrink-0 object-contain"
               />
               <span className="text-lg tracking-tight">InvoiceFlow</span>
             </Link>
@@ -99,7 +47,7 @@ export function Footer({ variant }: FooterProps) {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="inline-flex min-h-9 items-center text-sm text-muted-foreground transition-colors hover:text-primary-strong"
+                    className="inline-flex min-h-9 items-center text-sm text-muted-foreground transition-colors hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-strong"
                   >
                     {link.label}
                   </Link>
