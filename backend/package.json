@@ -9,8 +9,9 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "build": "nest build",
+    "build": "nest build && node -e \"const fs=require('fs');fs.mkdirSync('dist/pdf/fonts',{recursive:true});for(const f of ['OpenSans-Regular.ttf','OpenSans-Bold.ttf'])fs.copyFileSync('src/pdf/fonts/'+f,'dist/pdf/fonts/'+f);\"",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "prestart:dev": "node -e \"const fs=require('fs');fs.mkdirSync('dist/pdf/fonts',{recursive:true});for(const f of ['OpenSans-Regular.ttf','OpenSans-Bold.ttf'])fs.copyFileSync('src/pdf/fonts/'+f,'dist/pdf/fonts/'+f);\"",
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",

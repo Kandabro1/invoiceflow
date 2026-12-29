@@ -1,0 +1,13 @@
+RAPPORT FINAL D3 : PDF, EMAIL, TABLEAU DE BORD
+1. FAIT : PDF des factures (PdfService), email via Brevo (MailService), GET /dashboard, branchés sur les ports de C2.
+2. CORRIGÉ : RG10, le régime de TVA est figé à l'envoi et affiché (plus la forme juridique) ; le tableau de bord lit le nom client figé.
+3. ÉCARTS : PartySnapshot.vatRegime facultatif (socle D1) ; l'envoi exige le régime de TVA (nouvelle garde de C2).
+   Option « compress » sur PdfService ; polices Open Sans (licence OFL) et script de copie au build, sans dépendance npm.
+4. ANCIENNES FACTURES : non modifiées, PDF avec « Régime TVA : non renseigné ».
+5. VÉRIFICATION (testé par l'utilisateur, tout fonctionne) : lint, build, start:dev, npm test (67 annoncés),
+   test:int (34 annoncés, avec DB_NAME=invoiceflow_test).
+6. À FAIRE : envoi réel par Brevo (non confirmé ; tests avec fetch simulé) ; vérifier l'expéditeur dans Brevo ;
+   tester sur MySQL 8 (base locale XAMPP, MariaDB probable).
+7. HYPOTHÈSES : « aujourd'hui » et « ce mois » en Africa/Douala.
+8. POUR C3 : ports remplaçables par overrideProvider dans les tests ; couvrir les routes HTTP de bout en bout.
+9. POUR G1/G2 : le profil doit permettre de saisir vatRegime, et afficher le détail issuer.vatRegime à l'envoi.

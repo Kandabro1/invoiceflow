@@ -3,6 +3,7 @@ export interface PartySnapshot {
   legalForm: string;
   niu: string;
   rccm: string;
+  vatRegime?: string;
   address: string;
   city: string;
   country: string;

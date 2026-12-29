@@ -11,6 +11,7 @@ import { InvoicesModule } from './invoices/invoices.module';
 import { ProformasModule } from './proformas/proformas.module';
 import { TaxRatesModule } from './tax-rates/tax-rates.module';
 import { UsersModule } from './users/users.module';
+import { DashboardModule } from './dashboard/dashboard.module';
 
 @Module({
   imports: [
@@ -21,6 +22,9 @@ import { UsersModule } from './users/users.module';
     UsersModule,
     TaxRatesModule,
     ClientsModule,
+    InvoicesModule,
+    ProformasModule,
+    DashboardModule,
     InvoicesModule,
     ProformasModule,
     ThrottlerModule.forRoot([

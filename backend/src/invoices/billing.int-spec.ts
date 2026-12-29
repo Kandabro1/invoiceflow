@@ -53,6 +53,7 @@ describe('Factures et proformas (intégration MySQL)', () => {
       companyName: 'Démo SARL',
       niu: 'M000000000000A',
       rccm: 'RC/DEMO/2026/B/001',
+      vatRegime: 'Régime normal',
       address: 'Quartier Démo',
       city: 'Maroua',
       country: 'Cameroun',

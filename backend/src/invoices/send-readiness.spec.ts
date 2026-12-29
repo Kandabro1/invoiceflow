@@ -8,6 +8,7 @@ const issuer = {
   companyName: 'Démo SARL',
   niu: 'M000000000000A',
   rccm: 'RC/DEMO/2026/B/001',
+  vatRegime: 'Régime normal',
   address: 'Quartier Démo',
   city: 'Maroua',
   country: 'Cameroun',
@@ -44,13 +45,18 @@ describe('findMissing (gardes SC1)', () => {
     expect(fields({ ...ready, dueDate: '2026-03-14' })).toEqual(['dueDate']);
   });
 
-  it.each(['companyName', 'niu', 'rccm', 'address', 'city', 'country'])(
-    "exige %s chez l'émetteur",
-    (key) => {
-      const input = { ...ready, issuer: { ...issuer, [key]: ' ' } };
-      expect(fields(input)).toEqual([`issuer.${key}`]);
-    },
-  );
+  it.each([
+    'companyName',
+    'niu',
+    'rccm',
+    'vatRegime',
+    'address',
+    'city',
+    'country',
+  ])("exige %s chez l'émetteur", (key) => {
+    const input = { ...ready, issuer: { ...issuer, [key]: ' ' } };
+    expect(fields(input)).toEqual([`issuer.${key}`]);
+  });
 
   it.each(['name', 'email', 'niu'])('exige %s chez le client', (key) => {
     const input = { ...ready, client: { ...client, [key]: null } };
