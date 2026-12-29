@@ -16,6 +16,6 @@ export const AppDataSource = new DataSource({
   entities: [join(__dirname, 'entities', '*.entity.{ts,js}')],
   migrations: [join(__dirname, 'migrations', '*.{ts,js}')],
   synchronize: false,
-  logging:
-    process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
+  // Hors développement : aucun log SQL (les paramètres peuvent être sensibles).
+  logging: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : false,
 });

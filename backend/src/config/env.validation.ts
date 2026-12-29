@@ -47,8 +47,10 @@ const schema = Joi.object<EnvConfig>({
   THROTTLE_REFRESH_LIMIT: Joi.number().integer().min(1).default(30),
   REFRESH_GRACE_SECONDS: Joi.number().integer().min(0).default(10),
 
-  // Sécurité : true par défaut, sauf si explicitement false
-  COOKIE_SECURE: Joi.boolean().default(true),
+  // Toujours Secure en production ; false toléré seulement en local.
+  COOKIE_SECURE: Joi.boolean()
+    .default(true)
+    .when('NODE_ENV', { is: 'production', then: Joi.valid(true) }),
 }).unknown(true);
 
 interface ValidationResult {
