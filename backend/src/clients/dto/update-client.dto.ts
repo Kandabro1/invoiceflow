@@ -6,13 +6,14 @@ import {
   MaxLength,
 } from 'class-validator';
 import { ClientType } from '../../database/types/enums';
+import { IfSent } from '../../invoices/dto/invoice.dto';
 
 export class UpdateClientDto {
-  @IsOptional()
+  @IfSent()
   @IsEnum(ClientType)
   type?: ClientType;
 
-  @IsOptional()
+  @IfSent()
   @IsString()
   @MaxLength(255)
   name?: string;

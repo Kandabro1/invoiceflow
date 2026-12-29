@@ -1,7 +1,8 @@
 import { IsIn, IsOptional, IsString, Length, MaxLength } from 'class-validator';
+import { IfSent } from '../../invoices/dto/invoice.dto';
 
 export class UpdateUserDto {
-  @IsOptional()
+  @IfSent()
   @IsString()
   @MaxLength(255)
   companyName?: string;
@@ -26,7 +27,7 @@ export class UpdateUserDto {
   @MaxLength(50)
   vatRegime?: string;
 
-  @IsOptional()
+  @IfSent()
   @IsString()
   @Length(3, 3, {
     message: 'defaultCurrency doit faire 3 caractères (ex. XAF)',
