@@ -72,6 +72,16 @@ export class DashboardService {
     return row?.total ?? '0.00';
   }
 
+  /** Sous-requête « total payé » d'une facture, entre parenthèses. */
+  private paidSubQuery(): string {
+    const query = this.allocations
+      .createQueryBuilder('a')
+      .select('COALESCE(SUM(a.amount), 0)')
+      .where('a.invoiceId = i.id')
+      .getQuery();
+    return `(${query})`;
+  }
+
   private async outstandingAndOverdue(
     userId: number,
     today: string,
@@ -80,12 +90,7 @@ export class DashboardService {
     overdueTotal: string;
     overdueCount: number;
   }> {
-    const paidSub = this.allocations
-      .createQueryBuilder('a')
-      .select('COALESCE(SUM(a.amount), 0)')
-      .where('a.invoiceId = i.id')
-      .getQuery()
-      .slice(1, -1);
+    const paidSub = this.paidSubQuery();
 
     const row = await this.invoices
       .createQueryBuilder('i')
@@ -121,12 +126,7 @@ export class DashboardService {
     userId: number,
     today: string,
   ): Promise<OverdueInvoice[]> {
-    const paidSub = this.allocations
-      .createQueryBuilder('a')
-      .select('COALESCE(SUM(a.amount), 0)')
-      .where('a.invoiceId = i.id')
-      .getQuery()
-      .slice(1, -1);
+    const paidSub = this.paidSubQuery();
 
     const rows = await this.invoices
       .createQueryBuilder('i')
@@ -137,7 +137,8 @@ export class DashboardService {
         "COALESCE(JSON_UNQUOTE(JSON_EXTRACT(i.client_snapshot, '$.name')), c.name)",
         'clientName',
       )
-      .addSelect('i.dueDate', 'dueDate')
+      // Format imposé par le contrat : sinon le pilote renvoie un objet Date.
+      .addSelect("DATE_FORMAT(i.dueDate, '%Y-%m-%d')", 'dueDate')
       .addSelect(`i.totalTtc - ${paidSub}`, 'balance')
       .where('i.userId = :userId', { userId })
       .andWhere('i.status = :status', { status: InvoiceStatus.ENVOYEE })
