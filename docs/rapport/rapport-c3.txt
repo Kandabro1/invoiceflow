@@ -1,0 +1,12 @@
+RAPPORT C3 (branche c3-paiements)
+1. Faits : PaymentsModule, tests de bout en bout, revue de sécurité, docs/API.md.
+2. Correctifs hors paiements : tableau de bord (SQL et format de date), app.module (doublons),
+   cookie Secure en production, logs SQL, plafond clients, null sur champs obligatoires.
+3. Écarts au contrat : voir la fin de docs/API.md. Écart au modèle : aucun.
+4. Vérifier : npm run lint, npm run build, npm test, puis npm run test:int (base _test).
+5. Avant le groupe 4 : 67 tests unitaires et 53 d'intégration réussis, gitleaks sans fuite.
+6. Hypothèses : facture inconnue dans un paiement = 404 ; limit 100 au plus.
+7. À surveiller : npm audit, 20 alertes modérées (glob, minimatch) ; ne pas forcer.
+8. G3 : régler TRUST_PROXY et NODE_ENV=production sur Render, vérifier la limite de débit.
+9. G2 : les formulaires ne listent que 100 clients.
+10. Reste : test/app.e2e-spec.ts obsolète ; texte ?q= visible dans les logs d'erreur.

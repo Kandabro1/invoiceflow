@@ -84,6 +84,21 @@ describe('Sécurité', () => {
     expect(await me()).toEqual(before);
   });
 
+  it('refuse null sur un champ obligatoire (400, pas 500)', async () => {
+    await patchMe({ companyName: null }).expect(400);
+    await patchMe({ defaultCurrency: null }).expect(400);
+    const client = await request(server)
+      .post('/api/clients')
+      .set('Authorization', auth)
+      .send({ type: 'PARTICULIER', name: 'Client' })
+      .expect(201);
+    await request(server)
+      .patch(`/api/clients/${(client.body as { id: number }).id}`)
+      .set('Authorization', auth)
+      .send({ name: null })
+      .expect(400);
+  });
+
   it('refuse un userId envoyé dans le corps', async () => {
     await request(server)
       .post('/api/clients')
