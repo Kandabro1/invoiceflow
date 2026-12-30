@@ -1,0 +1,12 @@
+RAPPORT FINAL C3 (Claude-3) : paiements, tests de bout en bout, sécurité
+1. Livré : PaymentsModule, tests de bout en bout, revue de sécurité, docs/API.md. Non livré : rien.
+2. Git : branche c3-paiements (nom prévu : feat/billing-payments-hardening), fusionnée dans main en ligne de commande.
+3. Vérifié en local : lint, build, test (67 unitaires) et test:int réussis ; gitleaks sans fuite (avant le dernier correctif).
+4. Corrigé côté D3 : tableau de bord (SQL invalide, format de l'échéance), non détecté par le test simulé.
+5. Autres correctifs : imports en double (app.module), cookie Secure en production, logs SQL, limit clients <= 100, null refusé (users, clients).
+6. Écarts au contrat : voir la fin de docs/API.md (PATCH /users/me répond 400 au lieu d'ignorer). Modèle : aucun écart.
+7. Hypothèses : facture inconnue ou d'un autre utilisateur dans un paiement = 404.
+8. G2 : les formulaires facture et proforma ne listent que 100 clients.
+9. G3 / déploiement : régler TRUST_PROXY et NODE_ENV=production sur Render, puis tester la limite de débit.
+10. À surveiller : npm audit, 20 alertes modérées (glob, minimatch) ; ne pas lancer "npm audit fix --force".
+11. Dette : test/app.e2e-spec.ts obsolète ; anciens tests auth/users/clients sans ValidationPipe ; texte ?q= visible dans les logs d'erreur.
