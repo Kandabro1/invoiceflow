@@ -36,6 +36,11 @@ const ClientsPage = lazy(() =>
     default: m.ClientsPage,
   })),
 );
+const PaymentsPage = lazy(() =>
+  import("@/features/payments/PaymentsPage").then((m) => ({
+    default: m.PaymentsPage,
+  })),
+);
 const InvoicesListPage = lazy(() =>
   import("@/features/invoices/InvoicesListPage").then((m) => ({
     default: m.InvoicesListPage,
@@ -83,17 +88,6 @@ function PageFallback() {
       <Skeleton className="h-8 w-48" />
       <Skeleton className="h-40 w-full" />
     </div>
-  );
-}
-
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <section className="space-y-2">
-      <h1 className="text-2xl font-bold text-foreground">{title}</h1>
-      <p className="text-sm text-muted-foreground">
-        Module en cours de construction (prochaine étape G3).
-      </p>
-    </section>
   );
 }
 
@@ -233,7 +227,7 @@ export function App() {
                       path="/payments"
                       element={
                         <AuthenticatedLayout>
-                          <PlaceholderPage title="Paiements" />
+                          <PaymentsPage />
                         </AuthenticatedLayout>
                       }
                     />

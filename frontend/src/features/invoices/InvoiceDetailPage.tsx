@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { InvoicePaymentsSection } from "./InvoicePaymentsSection";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -52,30 +53,34 @@ function PartyCard({
       <p className="mt-2 text-base font-semibold text-foreground">
         {party.name}
       </p>
-      <dl className="mt-2 space-y-1 text-sm text-muted-foreground">
-        {hasText(legalForm) && (
-          <div>
-            <dt className="inline font-medium text-foreground">Forme : </dt>
-            <dd className="inline">{legalForm}</dd>
-          </div>
-        )}
-        {hasText(party.niu) && (
-          <div>
-            <dt className="inline font-medium text-foreground">NIU : </dt>
-            <dd className="inline">{party.niu}</dd>
-          </div>
-        )}
-        {hasText(rccm) && (
-          <div>
-            <dt className="inline font-medium text-foreground">RCCM : </dt>
-            <dd className="inline">{rccm}</dd>
-          </div>
+      <div className="mt-2 space-y-1 text-sm text-muted-foreground">
+        {(hasText(legalForm) || hasText(party.niu) || hasText(rccm)) && (
+          <dl className="space-y-1">
+            {hasText(legalForm) && (
+              <div>
+                <dt className="inline font-medium text-foreground">Forme : </dt>
+                <dd className="inline">{legalForm}</dd>
+              </div>
+            )}
+            {hasText(party.niu) && (
+              <div>
+                <dt className="inline font-medium text-foreground">NIU : </dt>
+                <dd className="inline">{party.niu}</dd>
+              </div>
+            )}
+            {hasText(rccm) && (
+              <div>
+                <dt className="inline font-medium text-foreground">RCCM : </dt>
+                <dd className="inline">{rccm}</dd>
+              </div>
+            )}
+          </dl>
         )}
         {hasText(party.address) && <p>{party.address}</p>}
         {cityCountry.length > 0 && <p>{cityCountry}</p>}
         {hasText(party.email) && <p>{party.email}</p>}
         {hasText(party.phone) && <p>{party.phone}</p>}
-      </dl>
+      </div>
     </div>
   );
 }
@@ -573,7 +578,7 @@ export function InvoiceDetailPage() {
           </dl>
         </div>
       </div>
-
+    <InvoicePaymentsSection invoice={invoice} />
       <ConfirmDialog
         open={sendDialogOpen}
         title="Envoyer et verrouiller la facture"
