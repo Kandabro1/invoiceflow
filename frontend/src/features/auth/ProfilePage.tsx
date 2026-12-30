@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { Building2, Check, MapPin, ShieldCheck } from "lucide-react";
 import { ApiError } from "@/api/client";
 import { useMeQuery, useUpdateProfileMutation } from "@/api/auth";
 import type { UpdateUserInput } from "@/api/types";
@@ -11,6 +12,7 @@ import { FormErrorSummary } from "@/components/FormErrorSummary";
 import { FormField } from "@/components/FormField";
 import { LiveNotification } from "@/components/LiveNotification";
 import { Skeleton } from "@/components/Skeleton";
+import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import { useAuth } from "./auth-context";
 
 const profileSchema = z.object({
@@ -35,6 +37,8 @@ function toNullable(value: string): string | null {
 }
 
 export function ProfilePage() {
+  useDocumentTitle("Profil de l'entreprise");
+
   const { setUser } = useAuth();
   const { data: me, isLoading, isError, error, refetch } = useMeQuery(true);
   const updateMutation = useUpdateProfileMutation();
@@ -46,7 +50,7 @@ export function ProfilePage() {
     register,
     handleSubmit,
     setError,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isDirty },
   } = useForm<ProfileFormValues>({
     resolver: zodResolver(profileSchema),
     values: me
@@ -66,9 +70,15 @@ export function ProfilePage() {
 
   if (isLoading) {
     return (
-      <section className="mx-auto max-w-2xl space-y-4">
-        <Skeleton className="h-8 w-56" />
-        <Skeleton className="h-64 w-full" />
+      <section
+        role="status"
+        aria-live="polite"
+        className="mx-auto max-w-3xl space-y-6"
+      >
+        <span className="sr-only">Chargement du profil entreprise…</span>
+        <Skeleton className="h-20 w-full rounded-xl" />
+        <Skeleton className="h-72 w-full rounded-xl" />
+        <Skeleton className="h-56 w-full rounded-xl" />
       </section>
     );
   }
@@ -122,15 +132,27 @@ export function ProfilePage() {
   };
 
   return (
-    <section className="mx-auto max-w-2xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-foreground">
-          Profil de l&apos;entreprise
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Ces informations apparaîtront en en-tête de vos factures et proformas
-          (devise par défaut : XAF).
-        </p>
+    <section className="mx-auto max-w-3xl space-y-6">
+      {/* En-tête */}
+      <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-3.5">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-primary-strong/30 bg-elevated text-primary-strong">
+            <Building2 className="h-6 w-6" aria-hidden="true" />
+          </div>
+          <div>
+            <h1 className="text-2xl font-bold text-foreground">
+              Profil de l&apos;entreprise
+            </h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Ces informations figurent en en-tête de vos proformas, factures et
+              PDF.
+            </p>
+          </div>
+        </div>
+
+        <div className="inline-flex shrink-0 items-center self-start rounded-full border border-border bg-elevated px-3 py-1.5 text-xs font-semibold text-foreground sm:self-center">
+          Devise : {me.defaultCurrency}
+        </div>
       </div>
 
       <LiveNotification
@@ -141,84 +163,135 @@ export function ProfilePage() {
       <form
         onSubmit={(event) => void handleSubmit(onSubmit)(event)}
         noValidate
-        className="space-y-4 rounded-lg border border-border bg-card p-6 shadow-sm"
+        className="space-y-6"
       >
         <FormErrorSummary errors={serverErrors} />
 
-        <FormField
-          label="Raison sociale / Nom commercial"
-          required
-          error={errors.companyName?.message}
-          {...register("companyName")}
-        />
+        {/* Section 1 : Identité & Mentions légales */}
+        <fieldset className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
+          <legend className="sr-only">Identité commerciale et fiscale</legend>
+          <div className="flex items-center gap-2 border-b border-border pb-3">
+            <ShieldCheck
+              className="h-5 w-5 text-primary-strong"
+              aria-hidden="true"
+            />
+            <h2 className="text-base font-semibold text-foreground">
+              Identité commerciale et fiscale
+            </h2>
+          </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
           <FormField
-            label="Forme juridique"
-            hint="Ex. : Entreprise individuelle, SARL, SAS"
-            error={errors.legalForm?.message}
-            {...register("legalForm")}
+            label="Raison sociale / Nom commercial"
+            required
+            error={errors.companyName?.message}
+            {...register("companyName")}
           />
-          <FormField
-            label="Régime TVA"
-            hint="Ex. : Réel, Simplifié, Libératoire"
-            error={errors.vatRegime?.message}
-            {...register("vatRegime")}
-          />
-        </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FormField
-            label="NIU"
-            hint="Numéro d'Identifiant Unique"
-            error={errors.niu?.message}
-            {...register("niu")}
-          />
-          <FormField
-            label="RCCM"
-            hint="Registre du Commerce et du Crédit Mobilier"
-            error={errors.rccm?.message}
-            {...register("rccm")}
-          />
-        </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField
+              label="Forme juridique"
+              hint="Ex. : Entreprise individuelle, SARL, SAS"
+              error={errors.legalForm?.message}
+              {...register("legalForm")}
+            />
+            <FormField
+              label="Régime TVA"
+              hint="Ex. : Réel, Simplifié, Libératoire"
+              error={errors.vatRegime?.message}
+              {...register("vatRegime")}
+            />
+          </div>
 
-        <FormField
-          label="Adresse"
-          autoComplete="street-address"
-          error={errors.address?.message}
-          {...register("address")}
-        />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField
+              label="NIU"
+              hint="Numéro d'Identifiant Unique"
+              error={errors.niu?.message}
+              {...register("niu")}
+            />
+            <FormField
+              label="RCCM"
+              hint="Registre du Commerce et du Crédit Mobilier"
+              error={errors.rccm?.message}
+              {...register("rccm")}
+            />
+          </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+          <p className="rounded-lg border border-border bg-elevated px-3.5 py-2.5 text-xs text-muted-foreground">
+            Le NIU, le RCCM et le régime de TVA sont requis avant l&apos;envoi
+            d&apos;une facture conforme.
+          </p>
+        </fieldset>
+
+        {/* Section 2 : Coordonnées */}
+        <fieldset className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
+          <legend className="sr-only">Coordonnées de l&apos;entreprise</legend>
+          <div className="flex items-center gap-2 border-b border-border pb-3">
+            <MapPin
+              className="h-5 w-5 text-primary-strong"
+              aria-hidden="true"
+            />
+            <h2 className="text-base font-semibold text-foreground">
+              Coordonnées et contact
+            </h2>
+          </div>
+
           <FormField
-            label="Ville"
-            hint="Ex. : Douala, Yaoundé"
-            error={errors.city?.message}
-            {...register("city")}
+            label="Adresse"
+            autoComplete="street-address"
+            error={errors.address?.message}
+            {...register("address")}
           />
-          <FormField
-            label="Pays"
-            autoComplete="country-name"
-            error={errors.country?.message}
-            {...register("country")}
-          />
-        </div>
 
-        <FormField
-          label="Téléphone"
-          type="tel"
-          autoComplete="tel"
-          error={errors.phone?.message}
-          {...register("phone")}
-        />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField
+              label="Ville"
+              hint="Ex. : Douala, Yaoundé"
+              error={errors.city?.message}
+              {...register("city")}
+            />
+            <FormField
+              label="Pays"
+              hint="Ex. : Cameroun"
+              autoComplete="country-name"
+              error={errors.country?.message}
+              {...register("country")}
+            />
+          </div>
 
-        <div className="pt-2">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField
+              label="Téléphone"
+              type="tel"
+              autoComplete="tel"
+              error={errors.phone?.message}
+              {...register("phone")}
+            />
+            <div className="space-y-1.5">
+              <span className="block text-sm font-medium text-foreground">
+                Email du compte
+              </span>
+              <p className="flex min-h-11 items-center rounded-md border border-border bg-elevated px-3 py-2 text-sm text-muted-foreground">
+                {me.email}
+              </p>
+            </div>
+          </div>
+        </fieldset>
+
+        {/* Barre d'action */}
+        <div className="flex flex-col-reverse gap-3 rounded-xl border border-border bg-card px-5 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-muted-foreground">
+            {isDirty
+              ? "Vous avez des modifications non enregistrées."
+              : "Profil à jour."}
+          </p>
           <Button
             type="submit"
             isLoading={isSubmitting || updateMutation.isPending}
             loadingText="Enregistrement…"
           >
-            Enregistrer les modifications
+            <Check className="h-4 w-4" aria-hidden="true" />
+            <span>Enregistrer les modifications</span>
           </Button>
         </div>
       </form>
