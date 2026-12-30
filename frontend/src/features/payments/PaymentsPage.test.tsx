@@ -245,7 +245,8 @@ describe("PaymentsPage", () => {
     await user.click(
       await screen.findByRole("button", { name: /Nouveau paiement/i }),
     );
-    const clientSelect = await screen.findByLabelText(/Client/i, {
+    const dialog = await screen.findByRole("dialog");
+    const clientSelect = within(dialog).getByLabelText(/Client/i, {
       selector: "select",
     });
     await user.selectOptions(clientSelect, "1");
