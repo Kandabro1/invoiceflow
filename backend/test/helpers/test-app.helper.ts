@@ -23,6 +23,7 @@ import { ClientsModule } from '../../src/clients/clients.module';
 import { TaxRatesModule } from '../../src/tax-rates/tax-rates.module';
 import { AllExceptionsFilter } from '../../src/common/filters/http-exception.filter';
 import { TaxRate } from '../../src/database/entities/tax-rate.entity';
+import { databaseSsl } from '../../src/database/ssl';
 
 dotenv.config();
 
@@ -76,6 +77,7 @@ export async function createTestApp(options?: {
         username: dbUser,
         password: dbPassword,
         database: dbName,
+        ssl: databaseSsl(), // <- ligne à ajouter
         entities: [
           join(__dirname, '..', '..', 'src', '**', '*.entity{.ts,.js}'),
         ],
