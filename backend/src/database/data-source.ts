@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { DataSource } from 'typeorm';
 import { config as loadEnv } from 'dotenv';
 import { join } from 'path';
+import { databaseSsl } from './ssl';
 
 loadEnv({ path: join(__dirname, '..', '..', '.env') });
 
@@ -18,4 +19,5 @@ export const AppDataSource = new DataSource({
   synchronize: false,
   // Hors développement : aucun log SQL (les paramètres peuvent être sensibles).
   logging: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : false,
+  ssl: databaseSsl(),
 });
